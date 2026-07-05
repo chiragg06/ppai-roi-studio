@@ -1,0 +1,72 @@
+/*
+ * Design tokens. The palette lives here and nowhere else.
+ *
+ * The look: warm paper canvas with subtle grain, near-black panels
+ * (sidebar, highlight tiles), one working blue for actions, and a single
+ * lime accent that only ever appears on dark ink. Template icons get
+ * small pastel chips for personality.
+ */
+:root {
+  color-scheme: light;
+
+  /* Palette */
+  --color-ink: #17181c;
+  --color-ink-2: #1f2229;
+  --color-ink-3: #262a32;
+  --color-paper: #f3f1ea;
+  --color-white: #ffffff;
+  --color-blue: #2456f0;
+  --color-blue-deep: #1b44c8;
+  --color-blue-tint: #e7edfb;
+  --color-lime: #d9f272;
+  --color-sand: #ebe8dd;
+
+  /* Semantic: light surfaces */
+  --bg: var(--color-paper);
+  --surface-card: var(--color-white);
+  --surface-soft: var(--color-sand);
+  --surface-tint: var(--color-blue-tint);
+  --text: #1b1c20;
+  --text-muted: rgba(27, 28, 32, 0.6);
+  --text-faint: rgba(27, 28, 32, 0.4);
+  --border: rgba(27, 28, 32, 0.1);
+  --border-strong: rgba(27, 28, 32, 0.16);
+
+  /* Semantic: dark surfaces */
+  --ink: var(--color-ink);
+  --ink-raised: var(--color-ink-2);
+  --ink-hover: var(--color-ink-3);
+  --ink-border: rgba(255, 255, 255, 0.08);
+  --text-on-dark: #f5f4ef;
+  --text-on-dark-muted: rgba(245, 244, 239, 0.55);
+
+  /* Actions & accent */
+  --cta: var(--color-blue);
+  --cta-hover: var(--color-blue-deep);
+  --cta-strong: var(--color-blue-deep);
+  --accent: var(--color-lime);
+
+  /* Type */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 4px rgba(26, 26, 26, 0.05);
+  --shadow-lift: 0 6px 20px rgba(26, 26, 26, 0.08);
+  --shadow-drawer: 0 12px 40px rgba(26, 26, 26, 0.22);
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --content-max: 720px;
+  --topbar-height: 58px;
+
+  /* Motion */
+  --transition-quick: 140ms ease;
+  --transition-drawer: 240ms cubic-bezier(0.32, 0.72, 0.28, 1);
+}

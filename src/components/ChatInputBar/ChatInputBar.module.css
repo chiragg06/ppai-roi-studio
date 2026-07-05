@@ -1,0 +1,132 @@
+.bar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Spans the full main column, edge to edge from the sidebar. */
+  padding: 12px 20px calc(18px + env(safe-area-inset-bottom));
+  background: transparent;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  font-size: 13px;
+}
+
+.noteClose {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: rgba(26, 26, 26, 0.08);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  transition: border-color var(--transition-quick), color var(--transition-quick);
+}
+
+.chip:hover {
+  border-color: var(--cta);
+  color: var(--text);
+}
+
+/* The main input reads like a ChatGPT composer: one large white shell
+   spanning the whole column. */
+.inputShell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 10px 10px 22px;
+  min-height: 76px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-lift);
+  transition: border-color var(--transition-quick);
+}
+
+.inputShell:focus-within {
+  border-color: var(--ink);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 15.5px;
+}
+
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--color-white);
+  transition: background var(--transition-quick);
+}
+
+.send:hover {
+  background: var(--cta);
+}
+
+.send:disabled {
+  background: var(--border);
+  color: var(--text-faint);
+  cursor: default;
+}
+
+@media (max-width: 767px) {
+  .bar {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .inputShell {
+    min-height: 66px;
+  }
+}

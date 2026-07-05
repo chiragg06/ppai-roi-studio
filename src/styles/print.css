@@ -1,0 +1,61 @@
+/*
+ * Print = "Download report as PDF". Only the report survives; all app
+ * chrome is hidden and the report overlay is unrolled from its fixed,
+ * scrollable modal into normal flow so it can span multiple pages.
+ */
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Unroll the app layout behind the overlay. */
+  .app-shell,
+  .main-col,
+  .conversation-scroll {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  /* The report renders as a fixed modal on screen; print it in flow. */
+  .report-overlay {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  .print-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-area * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-chart {
+    break-inside: avoid;
+  }
+}

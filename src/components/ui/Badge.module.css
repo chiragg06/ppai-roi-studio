@@ -1,0 +1,27 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.soft {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.sky {
+  background: var(--surface-tint);
+  color: var(--cta-strong);
+}
+
+.pop {
+  background: var(--cta-strong);
+  color: var(--color-white);
+}

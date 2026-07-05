@@ -1,0 +1,99 @@
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  height: 100%;
+}
+
+.sidebarRail {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--ink);
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.sidebarRail::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Aurora blobs drifting slowly behind the canvas (subtle, GPU-only
+   transforms). prefers-reduced-motion freezes them via global.css. */
+.main::before,
+.main::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+
+.main::before {
+  top: -22%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(36, 86, 240, 0.14), transparent 65%);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+
+.main::after {
+  bottom: -28%;
+  left: -16%;
+  background: radial-gradient(circle, rgba(217, 242, 114, 0.3), transparent 65%);
+  animation: drift-b 34s ease-in-out infinite alternate;
+}
+
+.main > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-9vw, 7vh, 0) scale(1.18);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(7vw, -9vh, 0) scale(1.12);
+  }
+}
+
+.scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  padding: 24px 20px 32px;
+}
+
+@media (max-width: 1023px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebarRail {
+    display: none;
+  }
+
+  .scroll {
+    padding: 16px 14px 24px;
+  }
+}

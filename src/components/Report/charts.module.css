@@ -1,0 +1,44 @@
+.chartCard {
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+}
+
+.caption {
+  font-weight: 600;
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.footnote {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/*
+ * Two renders of every chart. On screen we use Recharts' ResponsiveContainer
+ * so text stays real-size (readable on a phone) as the box shrinks. In print
+ * ResponsiveContainer measures a 0x0 box and renders blank, so print gets a
+ * fixed pixel chart instead; the two are swapped via display, never both
+ * visible at once.
+ */
+.screenChart {
+  width: 100%;
+}
+
+.printChart {
+  display: none;
+}
+
+@media print {
+  .screenChart {
+    display: none;
+  }
+
+  .printChart {
+    display: block;
+  }
+}

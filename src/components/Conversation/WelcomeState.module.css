@@ -1,0 +1,154 @@
+.welcome {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 52px 12px 24px;
+  text-align: center;
+}
+
+/* A faded dot grid behind the hero, like an art-board backdrop. */
+.welcome::before {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -12px;
+  right: -12px;
+  height: 420px;
+  background-image: radial-gradient(rgba(27, 28, 32, 0.16) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 35%, black 45%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 35%, black 45%, transparent 80%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.welcome > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A swing-tag, not a SaaS pill: dashed edge + a tilt, like a tag stapled
+   onto a promo product. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--text-on-dark);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  transform: rotate(-2deg);
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: clamp(34px, 5.5vw, 50px);
+  line-height: 1.12;
+  max-width: 560px;
+}
+
+.mark {
+  position: relative;
+  font-style: italic;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: -2px;
+  bottom: 4px;
+  height: 0.42em;
+  background: var(--accent);
+  transform: rotate(-1.2deg);
+  z-index: -1;
+  border-radius: 3px;
+}
+
+.lede {
+  max-width: 460px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.quickGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  max-width: 580px;
+  margin-top: 14px;
+}
+
+.quickCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: left;
+  transition: border-color var(--transition-quick), box-shadow var(--transition-quick),
+    transform var(--transition-quick);
+}
+
+.quickCard:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px) rotate(-0.4deg);
+}
+
+.quickIndex {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+.customLink {
+  margin-top: 4px;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+  transition: color var(--transition-quick);
+}
+
+.customLink:hover {
+  color: var(--text);
+}
+
+@media (max-width: 767px) {
+  .welcome {
+    padding-top: 28px;
+  }
+
+  .quickGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .quickGrid {
+    grid-template-columns: 1fr;
+  }
+}

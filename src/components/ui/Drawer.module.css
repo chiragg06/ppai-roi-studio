@@ -1,0 +1,61 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(21, 21, 21, 0.35);
+  cursor: pointer;
+  animation: fadeIn var(--transition-drawer);
+}
+
+.panel {
+  position: relative;
+  width: min(320px, 86vw);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--ink);
+  box-shadow: var(--shadow-drawer);
+  animation: slideIn var(--transition-drawer);
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-on-dark);
+  transition: background var(--transition-quick);
+}
+
+.close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

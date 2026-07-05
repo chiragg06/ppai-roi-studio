@@ -1,0 +1,88 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoChip {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--color-white);
+}
+
+.title {
+  font-size: 20px;
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--cta);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 13px;
+  transition: background var(--transition-quick);
+}
+
+.download:hover {
+  background: var(--cta-hover);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  transition: background var(--transition-quick);
+}
+
+.close:hover {
+  background: var(--surface-soft);
+}
+
+@media (max-width: 767px) {
+  .header {
+    flex-direction: column-reverse;
+  }
+
+  .actions {
+    align-self: flex-end;
+  }
+}

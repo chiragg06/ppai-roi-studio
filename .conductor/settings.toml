@@ -1,5 +1,6 @@
 "$schema" = "https://conductor.build/schemas/settings.repo.schema.json"
 
 [scripts]
-setup = "true"
-run = "open index.html"
+setup = "export PATH=\"$HOME/.local/node/bin:$PATH\" && npm install"
+run = "export PATH=\"$HOME/.local/node/bin:$PATH\" && npm run dev -- --port $CONDUCTOR_PORT --host"
+run_mode = "concurrent"

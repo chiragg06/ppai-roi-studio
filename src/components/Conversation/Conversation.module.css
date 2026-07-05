@@ -1,0 +1,54 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* Vertically centers the empty-state hero in the available scroll area
+   instead of pinning it to the top with a lot of dead space below. */
+.centeredColumn {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+.activeRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activeIndex {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+.activeName {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.changeButton {
+  margin-left: auto;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-card);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.changeButton:hover {
+  color: var(--text);
+}
+
+/* The sidebar is already visible at this width, so the switcher is redundant. */
+@media (min-width: 1024px) {
+  .changeButton {
+    display: none;
+  }
+}

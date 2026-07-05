@@ -1,40 +1,47 @@
-# Welcome to Conductor
+# PPAI ROI Studio: Marketing ROI Calculator
 
-This is the starter project for Conductor, a macOS app for running multiple coding agents in parallel in isolated git worktree workspaces.
+A ChatGPT-style single-page app for estimating the ROI of promotional product
+campaigns. Pick a campaign template from the sidebar, watch impressions, CPM,
+brand recall, and effective ROI update live as you change inputs, then open a
+report you can download as a PDF (browser print, then Save as PDF).
 
-The app is intentionally tiny: one dependency-free `index.html` file plus a few static assets in `public/`. There is no install step, build step, package manager, framework, or dev server.
+Template to report is 2 clicks, with live numbers appearing at click 1.
 
-## How Conductor Uses This Project
+## Stack
 
-Conductor creates each workspace as its own git worktree and branch. The checked-in `.conductor/settings.toml` tells Conductor how to prepare and run this starter app:
+- [Vite](https://vite.dev) + React 18, plain JS/JSX
+- [Recharts](https://recharts.org) for the report charts (SVG, prints cleanly)
+- [lucide-react](https://lucide.dev) icons, self-hosted Inter via Fontsource
+- Plain CSS: design tokens in `src/styles/tokens.css` + CSS Modules per component
 
-```toml
-"$schema" = "https://conductor.build/schemas/settings.repo.schema.json"
+## Getting started
 
-[scripts]
-setup = "true"
-run = "open index.html"
-```
-
-When you create a workspace, setup succeeds immediately. When you click Run on macOS, Conductor opens the HTML file in your default browser.
-
-## Local Development
-
-Open the app directly:
+Node 22+ and npm are required. On this machine Node lives at `~/.local/node/bin`:
 
 ```sh
-open index.html
+export PATH="$HOME/.local/node/bin:$PATH"
+npm install
+npm run dev          # add --host to test from a phone on the same network
 ```
 
-Edit `index.html`, then refresh the browser.
+`npm run build` produces a static production bundle in `dist/`; `npm run preview`
+serves it locally.
 
-## Project Structure
+## How it works
 
-- `index.html` contains the UI, styling, and interaction logic.
-- `public/` contains static assets used by the page.
-- `.conductor/settings.toml` contains the shared Conductor workspace scripts.
-- `.context/` is available in Conductor workspaces for gitignored notes and handoff files between agents.
+- `src/App.jsx` owns all state: calculator inputs in a `useReducer`, UI flags in
+  `useState`. Results are derived via `useMemo(() => calculate(...))` and never
+  stored, which is what makes every metric update live.
+- `src/lib/calculator.js` is a pure function holding all campaign math. Benchmark
+  constants are flagged with `// ASSUMPTION` comments and live in `src/data/`.
+- `src/data/templates.js` defines the six one-click campaign templates.
+- `src/components/Report/ReportView.jsx` renders the report as an overlay in the
+  same view. Charts use fixed pixel sizes and disabled animations so printing
+  (the PDF download path) captures them correctly; `src/styles/print.css` hides
+  the app chrome and unrolls the overlay so only the report prints.
 
-## Learn More
+## Conductor
 
-- [Conductor docs](https://conductor.build/docs)
+`.conductor/settings.toml` prepends the Node path and runs the Vite dev server
+on `$CONDUCTOR_PORT` with `--host`, so each workspace gets its own isolated,
+LAN-accessible dev server.
